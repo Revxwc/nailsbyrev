@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f1ed">
+<meta name="description" content="Nails By Rev : pose d'ongles, nail art et 3D à domicile autour de La Rochette et Chambéry. Réserve en ligne avec ta forme, ton design et une estimation du prix.">
+<title>Nails By Rev — La beauté du détail</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f8f1ed;--paper:#fffdfa;--blush:#f0dcda;--rose:#b97986;--wine:#704b55;--ink:#46373b;--muted:#89777a;--line:#eadbd6;--sh:0 24px 70px #76515a14;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans)}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5;background:#f8f1edee;backdrop-filter:blur(8px);padding:0 max(18px,calc((100% - 1120px)/2));border-bottom:1px solid var(--line)}
+.brand{font:italic 1.5rem var(--serif);color:var(--wine)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:99px;background:var(--wine);border:1px solid var(--wine);color:#fff;font-size:.85rem;font-weight:600;cursor:pointer}
+.btn.light{background:transparent;color:var(--wine)}.btn:disabled{opacity:.5}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rose)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;color:var(--wine);margin:0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:50px 0 70px}
+.hero h1{font-size:clamp(2.8rem,7vw,5.4rem);line-height:1;letter-spacing:-.04em;margin:16px 0}.hero h1 em{color:var(--rose)}
+.hero p,.story p{color:var(--muted);line-height:1.85;font-size:.95rem}
+.hero-img{height:520px;border-radius:50% 50% 20px 20px/38% 38% 20px 20px;overflow:hidden;box-shadow:var(--sh)}
+.hero-img img,.story img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.band{background:#f0dfdc;padding:16px;text-align:center;color:#8e626c;font:italic 1.05rem var(--serif)}
+section{padding:76px 0}.head{text-align:center;max-width:620px;margin:0 auto 38px}.head h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:10px 0}.head p{color:var(--muted);line-height:1.7}
+.story{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.story .ph{height:480px;border-radius:200px 200px 20px 20px;overflow:hidden;box-shadow:var(--sh)}
+.story h2{font-size:clamp(2.2rem,4vw,3.2rem);margin:12px 0 18px}.sig{font:italic 1.6rem var(--serif);color:var(--rose);margin-top:18px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block}
+.note{text-align:center;color:var(--muted);font-size:.72rem;margin-top:16px}
+.book{background:#f1e3df}
+.layout{display:grid;grid-template-columns:1.4fr .8fr;gap:26px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px;margin-bottom:16px;box-shadow:var(--sh)}
+.step{font-size:.66rem;text-transform:uppercase;letter-spacing:.17em;color:var(--rose);font-weight:700;margin-bottom:6px}
+.card h3{font-size:1.4rem;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.opt{border:1.5px solid var(--line);border-radius:16px;padding:12px;background:#fff;text-align:center;cursor:pointer;color:var(--ink)}
+.opt b{display:block;font-size:.8rem;color:var(--wine)}.opt small{display:block;font-size:.68rem;color:var(--muted);line-height:1.4;margin-top:3px}
+.opt.on{border-color:var(--rose);background:#fbf0ef;box-shadow:0 0 0 3px #d6a5ad30}
+.opt svg{height:62px;width:44px;fill:#e9c5c6;stroke:var(--rose);stroke-width:1.5;margin-bottom:4px}.opt.on svg{fill:var(--rose)}
+.opt .ic{font-size:1.6rem}
+.lvl{height:5px;border-radius:9px;background:var(--line);margin:8px 0 0;overflow:hidden}.lvl i{display:block;height:100%;background:var(--rose)}
+.sl{width:100%;accent-color:var(--rose);height:30px}
+.slmeta{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted)}
+.big{font:500 2.2rem var(--serif);color:var(--wine);text-align:center;margin:4px 0}
+.dates,.times{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.times{flex-wrap:wrap;overflow:visible;margin-top:12px}
+.d{flex:0 0 58px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:9px 0;text-align:center;cursor:pointer;color:var(--ink)}
+.d small{display:block;font-size:.62rem;text-transform:uppercase;color:var(--muted)}.d b{font-size:1.1rem}
+.d.on,.t.on{background:var(--wine);color:#fff;border-color:var(--wine)}.d.on small{color:#fff}
+.d:disabled,.t:disabled{opacity:.3;cursor:not-allowed}
+.t{border:1.5px solid var(--line);border-radius:99px;padding:9px 15px;background:#fff;color:var(--wine);font-size:.78rem;cursor:pointer}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:12px}.f label{display:flex;flex-direction:column;gap:6px;font-size:.72rem;font-weight:700;color:#745a60}.f .full{grid-column:1/-1}
+.f input,.f textarea{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fffdfa;font-size:.85rem;font-weight:400;width:100%}
+.up{border:2px dashed #dfc3c4;border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-size:.8rem;cursor:pointer;display:block}
+.up input{display:none}.th{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.th img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.sum{position:sticky;top:86px}.sum h3{margin-bottom:12px}.li{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;padding:7px 0;border-bottom:1px solid var(--line)}.li span:first-child{color:var(--muted)}.li b{text-align:right;color:var(--wine)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font:500 1.5rem var(--serif);color:var(--wine)}
+.fine{font-size:.66rem;color:var(--muted);line-height:1.6;margin:10px 0 0}.sum .btn{width:100%;margin-top:14px}
+.ok{text-align:center;padding:40px 10px}.ok h3{font-size:2rem}.hide{display:none}
+footer{text-align:center;padding:34px 18px;color:var(--muted);font-size:.78rem}
+@media(max-width:860px){.hero,.story,.layout{grid-template-columns:1fr}.hero-img{height:380px}.story .ph{height:360px}.gal{grid-template-columns:1fr 1fr}.sum{position:static}.f{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="nav"><a class="brand" href="#top">Nails By Rev</a><a class="btn" href="#rdv">Réserver</a></div>
+<main id="top">
+<div class="wrap hero">
+ <div><span class="eyebrow">Onglerie à domicile · Savoie</span>
+ <h1>La beauté <em>du détail</em></h1>
+ <p>Poses, nail art, French et créations 3D, directement chez toi à La Rochette, Chambéry et alentours. Choisis ta forme, ton style, glisse tes inspirations : tout se prépare en quelques taps.</p>
+ <div class="row"><a class="btn" href="#rdv">Demander un rendez-vous</a><a class="btn light" href="#galerie">Voir l'inspiration</a></div></div>
+ <div class="hero-img"><img src="assets/collage.webp" alt="Collage d'inspirations nail art"></div>
+</div>
+<div class="band">Amande · Pointu · Carré · Ballerine · Naturel · 3D</div>
+
+<section><div class="wrap story">
+ <div class="ph"><img src="assets/nude.webp" alt="Ongles nude élégants"></div>
+ <div><span class="eyebrow">Mon histoire</span><h2>Une passion avant d'être un métier</h2>
+ <p>Chez Rev, tout part d'une vraie passion pour les ongles : le plaisir de dessiner, de choisir la bonne forme et de transformer une idée en petit bijou au bout des doigts.</p>
+ <p>Chaque pose est pensée comme une création sur mesure. Un simple naturel soigné ou un design très technique en 3D, je prends le temps qu'il faut pour que le résultat te ressemble.</p>
+ <div class="sig">— Rev</div></div>
+</div></section>
+
+<section id="galerie" style="background:var(--paper)"><div class="wrap">
+ <div class="head"><span class="eyebrow">Inspirations</span><h2>Quelques idées de styles</h2><p>Des directions pour t'aider à choisir. Tu peux aussi apporter tes propres photos dans le formulaire.</p></div>
+ <div class="gal"><img src="assets/florals.webp" alt="Nail art floral"><img src="assets/bow.webp" alt="Nail art avec noeud"><img src="assets/french.webp" alt="French manucure"><img src="assets/nude.webp" alt="Nude"></div>
+ <p class="note">Visuels d'inspiration. Les photos des réalisations de Rev arriveront bientôt.</p>
+</div></section>
+
+<section class="book" id="rdv"><div class="wrap">
+<div class="head"><span class="eyebrow">Réservation</span><h2>Compose ta demande</h2><p>Choisis, ajuste, envoie. Rev te répond pour confirmer le créneau et le prix final.</p></div>
+
+<form name="rdv" method="POST" data-netlify="true" netlify-honeypot="bot" enctype="multipart/form-data" id="form">
+<input type="hidden" name="form-name" value="rdv">
+<p class="hide"><label>Ne pas remplir <input name="bot"></label></p>
+<div id="hid"></div>
+<div class="layout"><div>
+
+<div class="card"><div class="step">1 · Prestation</div><h3>Qu'est-ce que tu veux ?</h3><div class="grid" id="g-type"></div></div>
+<div class="card"><div class="step">2 · Complexité</div><h3>Niveau de détail</h3><div class="grid" id="g-lvl"></div></div>
+<div class="card"><div class="step">3 · Forme</div><h3>La forme de tes ongles</h3><div class="grid" id="g-shape"></div></div>
+<div class="card"><div class="step">4 · Longueur</div><h3>Quelle longueur ?</h3><div class="grid" id="g-len"></div></div>
+<div class="card"><div class="step">5 · Inspirations</div><h3>Ajoute tes photos</h3>
+ <label class="up">📷 Touche pour joindre tes inspirations (jusqu'à 4 photos)<input type="file" name="inspo" id="file" accept="image/*" multiple></label><div class="th" id="th"></div></div>
+<div class="card"><div class="step">6 · Déplacement</div><h3>Distance depuis Valgelon-La Rochette</h3>
+ <div class="big" id="kmv"></div>
+ <input class="sl" type="range" id="km" min="0" max="35" value="10">
+ <div class="slmeta"><span>Sur place · 5 €</span><span>Chambéry ≈ 25 km</span><span>35 km · 15 €</span></div>
+ <div class="grid" id="g-mode" style="margin-top:16px"></div></div>
+<div class="card"><div class="step">7 · Date & heure</div><h3>Choisis ton créneau</h3><div class="dates" id="dates"></div><div class="times" id="times"></div></div>
+<div class="card"><div class="step">8 · Tes infos</div><h3>Pour te répondre</h3>
+ <div class="f"><label>Prénom<input name="prenom" required></label><label>Téléphone<input name="tel" type="tel" required></label>
+ <label>Email<input name="email" type="email"></label><label>Instagram<input name="instagram" placeholder="@toi"></label>
+ <label class="full">Adresse (pour confirmer le trajet)<input name="adresse" placeholder="Rue, ville" required></label>
+ <label class="full">Précisions<textarea name="message" rows="3" placeholder="Couleurs, allergies, idée de design…"></textarea></label></div></div>
+
+</div>
+<aside class="card sum"><h3>Ta demande</h3><div id="sum"></div>
+ <div class="tot"><span>Estimation</span><span id="tot"></span></div>
+ <p class="fine" id="dur"></p>
+ <button class="btn" id="send" type="submit">Envoyer ma demande</button>
+ <p class="fine">Estimation indicative. Rev confirme le prix et le créneau avant tout rendez-vous. Une demande n'est pas une réservation confirmée.</p></aside>
+</div></form>
+<div class="card ok hide" id="ok"><h3>Demande envoyée 💌</h3><p style="color:var(--muted)">Merci ! Rev te recontacte très vite pour confirmer.</p></div>
+</div></section>
+</main>
+<footer>© Nails By Rev · La Rochette · Chambéry<br><a href="https://www.instagram.com/" style="color:var(--rose)">Instagram</a></footer>
+
+<script>
+// ===== À AJUSTER PAR REV : prix (€) et durées (min) =====
+const TYPES=[{id:'Pose',ic:'💅',n:'Pose complète',d:'Capsules ou gel',p:0,m:0},{id:'Design de Rev',ic:'✨',n:'Design de Rev',d:'Un modèle de la maison',p:0,m:0},{id:'Design perso',ic:'🎨',n:'Mon design',d:'Selon mes inspirations',p:5,m:15}];
+const LVLS=[{n:'Simple',d:'Couleur unie, French',p:30,m:90,l:25},{n:'Intermédiaire',d:'Quelques détails',p:40,m:120,l:50},{n:'Travaillé',d:'Nail art sur plusieurs ongles',p:50,m:150,l:75},{n:'Technique / 3D',d:'Relief, bijoux, fleurs 3D',p:65,m:210,l:100}];
+const SHAPES=[['Amande','M20 4C28 14 32 30 32 54H8C8 30 12 14 20 4Z',3,0],['Pointu','M20 2L31 54H9Z',5,15],['Carré','M9 8H31V54H9Z',0,0],['Squoval','M9 20Q9 7 20 7Q31 7 31 20V54H9Z',0,0],['Naturel court','M9 30Q9 24 20 24Q31 24 31 30V54H9Z',0,0],['Ovale','M9 22Q9 4 20 4Q31 4 31 22V54H9Z',0,0],['Ballerine','M9 54L12 14Q20 8 28 14L31 54Z',3,15]];
+const LENS=[['Court',0,0],['Moyen',5,0],['Long',10,15]];
+const MODES=[['🚗','Voiture',45],['🚆','Train / bus',30],['🚲','Vélo',15]];
+const S={type:0,lvl:1,shape:0,len:1,mode:0,km:10,date:null,time:null};
+const $=id=>document.getElementById(id);
+const eur=n=>(Math.round(n*2)/2).toString().replace('.',',')+' €';
+const hm=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
+function grid(id,items,key,html){$(id).innerHTML='';items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(S[key]===i?' on':'');b.innerHTML=html(it,i);b.onclick=()=>{S[key]=i;calc()};$(id).appendChild(b)})}
+const travelPrice=()=>5+S.km/35*10;
+const travelMin=()=>Math.round(S.km/MODES[S.mode][2]*60);
+function calc(){
+ const t=TYPES[S.type],l=LVLS[S.lvl],sh=SHAPES[S.shape],ln=LENS[S.len];
+ const price=l.p+t.p+sh[2]+ln[1]+travelPrice();
+ const dur=l.m+t.m+sh[3]+ln[2];
+ grid('g-type',TYPES,'type',x=>`<div class="ic">${x.ic}</div><b>${x.n}</b><small>${x.d}</small>`);
+ grid('g-lvl',LVLS,'lvl',x=>`<b>${x.n}</b><small>${x.d}</small><div class="lvl"><i style="width:${x.l}%"></i></div>`);
+ grid('g-shape',SHAPES,'shape',x=>`<svg viewBox="0 0 40 60"><path d="${x[1]}"/></svg><b>${x[0]}</b>`);
+ grid('g-len',LENS,'len',x=>`<b>${x[0]}</b>`);
+ grid('g-mode',MODES,'mode',x=>`<div class="ic">${x[0]}</div><b>${x[1]}</b>`);
+ $('kmv').textContent=S.km+' km · +'+eur(travelPrice());
+ const rows=[['Prestation',t.n],['Niveau',l.n],['Forme',sh[0]],['Longueur',ln[0]],['Trajet',S.km+' km · '+MODES[S.mode][1]+' (~'+travelMin()+' min)'],['Créneau',S.date?S.date.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'})+(S.time?' à '+S.time:''):'—']];
+ $('sum').innerHTML=rows.map(r=>`<div class="li"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+ $('tot').textContent=eur(price);
+ $('dur').textContent='Durée estimée de la prestation : '+hm(dur)+'. Plus le design est technique, plus c\'est long et plus c\'est cher.';
+ const vals={type:t.n,niveau:l.n,forme:sh[0],longueur:ln[0],distance_km:S.km,transport:MODES[S.mode][1],supplement_deplacement:eur(travelPrice()),estimation_totale:eur(price),duree_estimee:hm(dur),date:S.date?S.date.toLocaleDateString('fr-FR'):'',heure:S.time||''};
+ $('hid').innerHTML=Object.entries(vals).map(([k,v])=>`<input type="hidden" name="${k}" value="${String(v).replace(/"/g,'')}">`).join('');
+ times(dur+travelMin()*2);
+}
+function dates(){const el=$('dates');const n=new Date();for(let i=1;i<=21;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);const b=document.createElement('button');b.type='button';b.className='d';b.disabled=d.getDay()===0;
+ b.innerHTML=`<small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small>`;
+ b.onclick=()=>{S.date=d;S.time=null;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');calc()};el.appendChild(b)}}
+function times(total){const el=$('times');el.innerHTML='';if(!S.date){el.innerHTML='<small style="color:var(--muted)">Choisis d\'abord un jour</small>';return}
+ for(let h=9;h<=18;h++){const ok=h*60+total<=20*60;const b=document.createElement('button');b.type='button';b.className='t'+(S.time===h+'h00'?' on':'');b.disabled=!ok;b.textContent=h+'h00';b.onclick=()=>{S.time=h+'h00';calc()};el.appendChild(b)}}
+$('km').oninput=e=>{S.km=+e.target.value;calc()};
+$('file').onchange=e=>{const fs=[...e.target.files].slice(0,4);$('th').innerHTML='';fs.forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);$('th').appendChild(i)})};
+$('form').onsubmit=async e=>{e.preventDefault();
+ if(!S.date||!S.time){alert('Choisis une date et une heure 🙂');return}
+ const b=$('send');b.disabled=true;b.textContent='Envoi…';
+ try{const fd=new FormData(e.target);const r=await fetch('/',{method:'POST',body:fd});if(!r.ok)throw 0;$('form').classList.add('hide');$('ok').classList.remove('hide');$('ok').scrollIntoView()}
+ catch(_){alert('Envoi impossible pour le moment. Réessaie ou contacte Rev sur Instagram.');b.disabled=false;b.textContent='Envoyer ma demande'}};
+dates();calc();
+</script>
+</body>
+</html>
