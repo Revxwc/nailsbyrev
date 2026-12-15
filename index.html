@@ -127,7 +127,8 @@ img{max-width:100%}
  <div class="hr"><b>Mercredi</b><span>8h – 12h</span></div>
  <div class="hr"><b>Jeudi</b><span>8h – 12h</span></div>
  <div class="hr"><b>Vendredi</b><span>13h – 17h30</span></div>
- <p class="fine">Mardi, samedi et dimanche : fermé.</p></div>
+ <div class="hr"><b>Samedi</b><span>8h – 12h</span></div>
+ <p class="fine">Mardi et dimanche : fermé.</p></div>
 
 <form id="form">
 <div class="card"><div class="step">1 · Prestation</div><h3>Qu'est-ce que tu veux ?</h3><div class="grid" id="g-type"></div></div>
@@ -169,12 +170,14 @@ img{max-width:100%}
 
 <script>
 // ===== À AJUSTER PAR REV : prix (€) et durées (min) =====
-const TYPES=[{n:'Pose complète',ic:'💅',d:'Capsules ou gel',p:0,m:0},{n:'Design de Rev',ic:'✨',d:'Un modèle de la maison',p:0,m:0},{n:'Mon design',ic:'🎨',d:'Selon mes inspirations',p:1,m:15}];
+const TYPES=[{n:'Pose complète',ic:'💅',d:'Capsules',p:0,m:0},{n:'Design de Rev',ic:'✨',d:'Un modèle de la maison',p:0,m:0},{n:'Mon design',ic:'🎨',d:'Selon mes inspirations',p:1,m:15}];
 const LVLS=[{n:'Simple',d:'Couleur unie, French',p:10,m:90,l:25},{n:'Intermédiaire',d:'Quelques détails',p:12,m:120,l:50},{n:'Travaillé',d:'Nail art sur plusieurs ongles',p:14,m:150,l:75},{n:'Technique / 3D',d:'Relief, bijoux, fleurs 3D',p:15,m:210,l:100}];
 const SHAPES=[['Amande','M20 4C28 14 32 30 32 54H8C8 30 12 14 20 4Z',0,0],['Pointu','M20 2L31 54H9Z',1,15],['Carré','M9 8H31V54H9Z',0,0],['Squoval','M9 20Q9 7 20 7Q31 7 31 20V54H9Z',0,0],['Naturel court','M9 30Q9 24 20 24Q31 24 31 30V54H9Z',0,0],['Ovale','M9 22Q9 4 20 4Q31 4 31 22V54H9Z',0,0],['Ballerine','M9 54L12 14Q20 8 28 14L31 54Z',1,15]];
 const LENS=[['Court',0,0],['Moyen',0,0],['Long',0,15]];
 const MODES=[['🚗','Voiture',45],['🚆','Train / bus',30],['🚲','Vélo',15]];
-const HOURS={1:[13.5,18],3:[8,12],4:[8,12],5:[13,17.5]};
+const HOURS={1:[13.5,18],3:[8,12],4:[8,12],5:[13,17.5],6:[8,12]};
+const INDISPO=['2026-12-31'];
+const isoDay=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const S={type:0,lvl:1,shape:0,len:1,mode:0,km:10,date:null,time:null};
 const $=id=>document.getElementById(id);
 const eur=n=>(Math.round(n*2)/2).toString().replace('.',',')+' €';
@@ -199,7 +202,7 @@ function calc(){
  S.price=price;S.dur=dur;
  times(dur);
 }
-function dates(){const el=$('dates');const n=new Date();for(let i=1;i<=28;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);const b=document.createElement('button');b.type='button';b.className='d';b.disabled=!HOURS[d.getDay()];
+function dates(){const el=$('dates');const n=new Date();for(let i=1;i<=28;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i);const b=document.createElement('button');b.type='button';b.className='d';b.disabled=!HOURS[d.getDay()]||INDISPO.includes(isoDay(d));
  b.innerHTML=`<small>${d.toLocaleDateString('fr-FR',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small>`;
  b.onclick=()=>{S.date=d;S.time=null;[...el.children].forEach(c=>c.classList.remove('on'));b.classList.add('on');calc()};el.appendChild(b)}}
 function times(total){const el=$('times');el.innerHTML='';
