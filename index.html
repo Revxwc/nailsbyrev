@@ -183,7 +183,7 @@ const S={type:0,lvl:1,shape:0,len:1,mode:0,km:10,date:null,time:null};
 const $=id=>document.getElementById(id);
 const eur=n=>(Math.round(n*2)/2).toString().replace('.',',')+' €';
 const hm=m=>Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'');
-const travelPrice=()=>Math.round((1+S.km/35*7)*2)/2;
+const travelPrice=()=>Math.round((1+S.km/35*4)*2)/2;
 const travelMin=()=>Math.round(S.km/MODES[S.mode][2]*60);
 function grid(id,items,key,html){$(id).innerHTML='';items.forEach((it,i)=>{const b=document.createElement('button');b.type='button';b.className='opt'+(S[key]===i?' on':'');b.innerHTML=html(it,i);b.onclick=()=>{S[key]=i;calc()};$(id).appendChild(b)})}
 function calc(){
