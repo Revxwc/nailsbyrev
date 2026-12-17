@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Nails By Rev — Mes dispos</title>
+<style>
+body{margin:0 auto;max-width:520px;padding:18px;background:#eaf4ff;color:#1f3a68;font:16px/1.5 Arial,sans-serif}
+h1,h2{font-family:Georgia,serif;font-weight:500}
+.card{background:#fff;border:1px solid #b8d4f2;border-radius:18px;padding:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:8px;padding:6px 0}.row label{flex:1}
+input,button{font:inherit;color:inherit}input[type=time],input[type=password]{border:1px solid #b8d4f2;border-radius:10px;padding:8px;background:#fff}
+input[type=password]{width:100%;box-sizing:border-box}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#cal b{text-align:center;font-size:.8rem}
+#cal button{border:1px solid #b8d4f2;border-radius:10px;background:#d4e8fb;padding:6px 0;line-height:1.2}
+#cal button.off{background:#fff;opacity:.45}#cal button.mod{border:2px solid #1f3a68}#cal button.sel{background:#1f3a68;color:#fff;opacity:1}
+#save{width:100%;padding:15px;margin-top:10px;border:0;border-radius:99px;background:#1f3a68;color:#fff;font-weight:700}
+#save:disabled{opacity:.4}
+</style></head><body>
+<h1>Mes disponibilités</h1>
+<p id="state">Chargement…</p>
+<div class="card"><h2>Semaine habituelle</h2><div id="week"></div></div>
+<div class="card"><h2>Un jour précis</h2><p>Touche une date. En clair : présente. Grisée : absente.</p><div id="cal"></div><div id="edit"></div></div>
+<div class="card"><input type="password" id="pw" placeholder="Mot de passe"><button id="save" disabled>Enregistrer</button></div>
+<script src="config.js"></script>
+<script>
+let CFG={hours:{1:[13.5,18],3:[8.5,12],4:[8.5,12],5:[13,17.5],6:[8.5,12]},days:{'2026-12-31':null,'2027-01-01':null,'2027-01-02':null}},sel=null;
+const $=id=>document.getElementById(id),DEF=[8.5,12];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toT=h=>pad(Math.floor(h))+':'+pad(Math.round(h%1*60));
+const toH=t=>{const[a,b]=t.split(':');return +a+b/60};
+function line(box,label,val,set){
+ const r=document.createElement('div');r.className='row';
+ r.innerHTML=`<label><input type="checkbox" ${val?'checked':''}> ${label}</label>`+(val?`<input type="time" value="${toT(val[0])}"><input type="time" value="${toT(val[1])}">`:'');
+ const[c,a,b]=r.querySelectorAll('input');
+ c.onchange=()=>{set(c.checked?[...DEF]:null);draw()};
+ if(val)a.onchange=b.onchange=()=>{if(a.value&&b.value){set([toH(a.value),toH(b.value)]);draw()}};
+ box.appendChild(r)}
+function draw(){
+ $('week').innerHTML='';
+ ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'].forEach((n,i)=>{const k=(i+1)%7;line($('week'),n,CFG.hours[k]||null,v=>{if(v)CFG.hours[k]=v;else delete CFG.hours[k]})});
+ const cal=$('cal');cal.innerHTML=['L','M','M','J','V','S','D'].map(x=>`<b>${x}</b>`).join('');
+ const n=new Date();
+ for(let i=0;i<63;i++){const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()+i),k=iso(d);
+  if(!i)cal.insertAdjacentHTML('beforeend','<span></span>'.repeat((d.getDay()+6)%7));
+  const v=k in CFG.days?CFG.days[k]:CFG.hours[d.getDay()];
+  const b=document.createElement('button');b.type='button';
+  b.className=(v?'':'off')+(k in CFG.days?' mod':'')+(sel&&iso(sel)===k?' sel':'');
+  b.innerHTML=`${d.getDate()}<br><small>${d.toLocaleDateString('fr-FR',{month:'short'})}</small>`;
+  b.onclick=()=>{sel=d;draw()};cal.appendChild(b)}
+ const e=$('edit');e.innerHTML='';
+ if(sel){const k=iso(sel),v=k in CFG.days?CFG.days[k]:CFG.hours[sel.getDay()];
+  line(e,sel.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),v||null,x=>CFG.days[k]=x);
+  if(k in CFG.days){const r=document.createElement('button');r.type='button';r.textContent='Revenir aux horaires habituels';r.onclick=()=>{delete CFG.days[k];draw()};e.appendChild(r)}}
+}
+const api=typeof API_URL==='string'?API_URL:'';
+draw();
+if(!api)$('state').textContent='Pas encore connectée : ajoute l’adresse dans config.js.';
+else fetch(api,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.hours)CFG=c;$('state').textContent='';$('save').disabled=false;draw()}).catch(()=>$('state').textContent='Chargement impossible. Recharge la page.');
+$('save').onclick=()=>{
+ const all=[...Object.values(CFG.hours),...Object.values(CFG.days)];
+ if(all.some(v=>v&&v[0]>=v[1])){alert('Une heure de fin est avant l’heure de début.');return}
+ $('state').textContent='Enregistrement…';
+ fetch(api,{method:'POST',body:JSON.stringify({password:$('pw').value,config:CFG})}).then(r=>r.json()).then(r=>{$('state').textContent=r.ok?'✓ Enregistré, le site est à jour.':r.error;alert($('state').textContent)}).catch(()=>alert('Échec de l’enregistrement.'))};
+</script></body></html>
